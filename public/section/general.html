@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cursos Disponibles | Plataforma de Cursos</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="./public/css/style.css" />
+    <link rel="stylesheet" href="./public/css/cursos.css" />
+    <style>
+        /* ========== ESTILOS ESPECÍFICOS PARA GENERAL.HTML ========== */
+        /* Contenedor principal */
+        .general-container-mc {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Encabezado de la página */
+        .general-header-mc {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .general-title-mc {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #13161c;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .general-title-mc::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #98ca3f;
+            border-radius: 2px;
+        }
+
+        .general-subtitle-mc {
+            font-size: 1.2rem;
+            color: #6c757d;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Tarjetas de cursos mejoradas */
+        .course-card-mc {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card-mc:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .course-img-container-mc {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .course-img-mc {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .course-card-mc:hover .course-img-mc {
+            transform: scale(1.05);
+        }
+
+        .course-badge-mc {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+        }
+
+        .course-body-mc {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-category-mc {
+            display: block;
+            color: #98ca3f;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .course-title-mc {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #13161c;
+            margin-bottom: 15px;
+        }
+
+        .course-description-mc {
+            color: #6c757d;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .course-meta-mc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .course-meta-item-mc {
+            display: flex;
+            align-items: center;
+            color: #6c757d;
+        }
+
+        .course-meta-icon-mc {
+            color: #98ca3f;
+            margin-right: 5px;
+        }
+
+        .course-footer-mc {
+            padding: 0 25px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-price-mc {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #13161c;
+        }
+
+        /* Botones mejorados */
+        .btn-primary-mc {
+            background-color: #98ca3f;
+            color: #13161c;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-mc:hover {
+            background-color: #a8d64b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(152, 202, 63, 0.3);
+        }
+
+        /* Sección de estadísticas */
+        .stats-section-mc {
+            background: linear-gradient(135deg, #0b335b, #1a1a2e, #10102b, #004112);
+            padding: 80px 0;
+            margin: 80px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-container-mc {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-grid-mc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item-mc {
+            padding: 20px;
+        }
+
+        .stat-number-mc {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #98ca3f;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .stat-label-mc {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Sección CTA mejorada */
+        .cta-section-mc {
+            background-color: #f8f9fa;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-container-mc {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .cta-title-mc {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #13161c;
+            margin-bottom: 20px;
+        }
+
+        .cta-text-mc {
+            color: #6c757d;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* ========== MEDIA QUERIES ========== */
+        @media (max-width: 992px) {
+            .general-title-mc {
+                font-size: 2.2rem;
+            }
+
+            .stats-grid-mc {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .general-title-mc {
+                font-size: 2rem;
+            }
+
+            .stats-grid-mc {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .general-title-mc {
+                font-size: 1.8rem;
+            }
+
+            .general-subtitle-mc {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar-mc navbar-expand-lg animate__animated animate__fadeInDown">
+        <div class="container">
+            <a href="/index.html" class="navbar-brand-mc">
+                <img src="./public/img/init/logoProvi.jpeg" alt="Logo" class="img-fluid" style="max-height: 50px;">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a href="/index.html" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="./general.html" class="nav-link active">Cursos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/index.html#precios" class="nav-link">Precios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Módulos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/index.html#contacto" class="nav-link">Contacto</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center">
+                    <div class="input-group me-3" style="max-width: 250px;">
+                        <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control" placeholder="Buscar cursos...">
+                    </div>
+                    <a href="./public/section/login/login.html" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-sign-in-alt me-1"></i> Ingresar
+                    </a>
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-user-plus me-1"></i> Registrarse
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero-section-mc py-5">
+        <div class="general-container-mc py-4">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h1 class="general-title-mc animate__animated animate__fadeInLeft">Explora Nuestros Cursos</h1>
+                    <p class="general-subtitle-mc animate__animated animate__fadeInLeft animate__delay-1s">
+                        Domina habilidades técnicas con nuestros programas prácticos y obtén certificaciones
+                        reconocidas.
+                    </p>
+                    <div class="d-flex gap-3 animate__animated animate__fadeInUp animate__delay-2s">
+                        <a href="/index.html#precios" class="btn btn-primary-mc btn-lg">Ver planes</a>
+                        <a href="/index.html#contacto" class="btn btn-outline-primary btn-lg">Contactar asesor</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 animate__animated animate__fadeInRight">
+                    <img src="./public/img/init/undraw_learning_re_32qv.svg" alt="Personas aprendiendo"
+                        class="img-fluid" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FILTROS DE CURSOS ========== -->
+    <section class="py-4 bg-light">
+        <div class="general-container-mc">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-filter me-2"></i>Filtrar por:</label>
+                    <select class="form-select">
+                        <option value="all">Todas las categorías</option>
+                        <option value="electronica">Electrónica</option>
+                        <option value="mecanica">Mecánica</option>
+                        <option value="montacargas">Montacargas</option>
+                        <option value="programacion">Programación</option>
+                        <option value="electricidad">Electricidad</option>
+                        <option value="serigrafia">Serigrafía</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-layer-group me-2"></i>Nivel:</label>
+                    <select class="form-select">
+                        <option value="all">Todos los niveles</option>
+                        <option value="beginner">Principiante</option>
+                        <option value="intermediate">Intermedio</option>
+                        <option value="advanced">Avanzado</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-sort me-2"></i>Ordenar por:</label>
+                    <select class="form-select">
+                        <option value="date">Fecha de inicio</option>
+                        <option value="name">Nombre (A-Z)</option>
+                        <option value="duration">Duración</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LISTADO DE CURSOS ========== -->
+    <section class="py-5">
+        <div class="general-container-mc">
+            <div class="general-header-mc">
+                <h2 class="general-title-mc">Nuestros Cursos Disponibles</h2>
+                <p class="general-subtitle-mc">
+                    Selecciona el curso que mejor se adapte a tus necesidades profesionales
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Curso 1: Electrónica -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card-mc">
+                        <div class="course-img-container-mc">
+                            <img src="./public/img/init/electronica (1).jpg" class="course-img-mc" alt="Electrónica">
+                            <span class="course-badge-mc badge bg-primary">Nuevo</span>
+                        </div>
+                        <div class="course-body-mc">
+                            <span class="course-category-mc">Electrónica</span>
+                            <h3 class="course-title-mc">Fundamentos de Electrónica</h3>
+                            <p class="course-description-mc">
+                                Aprende diseño, reparación y mantenimiento de circuitos electrónicos desde cero.
+                            </p>
+                            <div class="course-meta-mc">
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-clock course-meta-icon-mc"></i> 40 horas
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-user-graduate course-meta-icon-mc"></i> Principiante
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-calendar-alt course-meta-icon-mc"></i> 15 Ago
+                                </span>
+                            </div>
+                        </div>
+                        <div class="course-footer-mc">
+                            <a href="#" class="btn btn-primary-mc">Ver detalles</a>
+                            <span class="course-price-mc">$199</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso 2: Mecánica -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card-mc">
+                        <div class="course-img-container-mc">
+                            <img src="./public/img/init/mecanica.jpg" class="course-img-mc" alt="Mecánica">
+                        </div>
+                        <div class="course-body-mc">
+                            <span class="course-category-mc">Mecánica</span>
+                            <h3 class="course-title-mc">Mecánica Industrial</h3>
+                            <p class="course-description-mc">
+                                Domina el mantenimiento y reparación de sistemas mecánicos industriales.
+                            </p>
+                            <div class="course-meta-mc">
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-clock course-meta-icon-mc"></i> 60 horas
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-user-graduate course-meta-icon-mc"></i> Intermedio
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-calendar-alt course-meta-icon-mc"></i> 22 Ago
+                                </span>
+                            </div>
+                        </div>
+                        <div class="course-footer-mc">
+                            <a href="#" class="btn btn-primary-mc">Ver detalles</a>
+                            <span class="course-price-mc">$249</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso 3: Montacargas -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card-mc">
+                        <div class="course-img-container-mc">
+                            <img src="./public/img/init/monta.jpg" class="course-img-mc" alt="Montacargas">
+                            <span class="course-badge-mc badge bg-success">Certificación</span>
+                        </div>
+                        <div class="course-body-mc">
+                            <span class="course-category-mc">Montacargas</span>
+                            <h3 class="course-title-mc">Manejo Seguro de Montacargas</h3>
+                            <p class="course-description-mc">
+                                Certifícate en operación segura de equipos de carga y logística industrial.
+                            </p>
+                            <div class="course-meta-mc">
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-clock course-meta-icon-mc"></i> 20 horas
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-user-graduate course-meta-icon-mc"></i> Principiante
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-calendar-alt course-meta-icon-mc"></i> 5 Sep
+                                </span>
+                            </div>
+                        </div>
+                        <div class="course-footer-mc">
+                            <a href="./public/section/montacargas/manejo.html" class="btn btn-primary-mc">Ver
+                                detalles</a>
+                            <span class="course-price-mc">$179</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso 4: Programación -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card-mc">
+                        <div class="course-img-container-mc">
+                            <img src="./public/img/init/programacion.jpg" class="course-img-mc" alt="Programación">
+                        </div>
+                        <div class="course-body-mc">
+                            <span class="course-category-mc">Programación</span>
+                            <h3 class="course-title-mc">Introducción a la Programación</h3>
+                            <p class="course-description-mc">
+                                Aprende los fundamentos de programación con ejemplos prácticos y proyectos.
+                            </p>
+                            <div class="course-meta-mc">
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-clock course-meta-icon-mc"></i> 80 horas
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-user-graduate course-meta-icon-mc"></i> Principiante
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-calendar-alt course-meta-icon-mc"></i> 10 Sep
+                                </span>
+                            </div>
+                        </div>
+                        <div class="course-footer-mc">
+                            <a href="#" class="btn btn-primary-mc">Ver detalles</a>
+                            <span class="course-price-mc">$299</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso 5: Electricidad -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card-mc">
+                        <div class="course-img-container-mc">
+                            <img src="./public/img/init/electricidad.jpg" class="course-img-mc" alt="Electricidad">
+                        </div>
+                        <div class="course-body-mc">
+                            <span class="course-category-mc">Electricidad</span>
+                            <h3 class="course-title-mc">Instalaciones Eléctricas</h3>
+                            <p class="course-description-mc">
+                                Domina instalaciones eléctricas residenciales e industriales con seguridad.
+                            </p>
+                            <div class="course-meta-mc">
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-clock course-meta-icon-mc"></i> 50 horas
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-user-graduate course-meta-icon-mc"></i> Intermedio
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-calendar-alt course-meta-icon-mc"></i> 18 Sep
+                                </span>
+                            </div>
+                        </div>
+                        <div class="course-footer-mc">
+                            <a href="#" class="btn btn-primary-mc">Ver detalles</a>
+                            <span class="course-price-mc">$229</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso 6: Serigrafía -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card-mc">
+                        <div class="course-img-container-mc">
+                            <img src="./public/img/init/serigrafia.jpg" class="course-img-mc" alt="Serigrafía">
+                            <span class="course-badge-mc badge bg-warning text-dark">Popular</span>
+                        </div>
+                        <div class="course-body-mc">
+                            <span class="course-category-mc">Serigrafía</span>
+                            <h3 class="course-title-mc">Técnicas de Serigrafía</h3>
+                            <p class="course-description-mc">
+                                Aprende técnicas industriales y artesanales de serigrafía aplicada.
+                            </p>
+                            <div class="course-meta-mc">
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-clock course-meta-icon-mc"></i> 30 horas
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-user-graduate course-meta-icon-mc"></i> Principiante
+                                </span>
+                                <span class="course-meta-item-mc">
+                                    <i class="fas fa-calendar-alt course-meta-icon-mc"></i> 18 Sep
+                                </span>
+                            </div>
+                        </div>
+                        <div class="course-footer-mc">
+                            <a href="#" class="btn btn-primary-mc">Ver detalles</a>
+                            <span class="course-price-mc">$159</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paginación -->
+            <nav class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Siguiente <i class="fas fa-chevron-right ms-1"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN DE ESTADÍSTICAS ========== -->
+    <section class="stats-section-mc">
+        <div class="stats-container-mc">
+            <div class="stats-grid-mc">
+                <div class="stat-item-mc">
+                    <div class="stat-number-mc">+500</div>
+                    <div class="stat-label-mc">Estudiantes capacitados</div>
+                </div>
+                <div class="stat-item-mc">
+                    <div class="stat-number-mc">25</div>
+                    <div class="stat-label-mc">Cursos disponibles</div>
+                </div>
+                <div class="stat-item-mc">
+                    <div class="stat-number-mc">98%</div>
+                    <div class="stat-label-mc">Satisfacción de alumnos</div>
+                </div>
+                <div class="stat-item-mc">
+                    <div class="stat-number-mc">15</div>
+                    <div class="stat-label-mc">Instructores expertos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA SECTION ========== -->
+    <section class="cta-section-mc">
+        <div class="cta-container-mc">
+            <h2 class="cta-title-mc">¿No encuentras lo que buscas?</h2>
+            <p class="cta-text-mc">
+                Contáctanos y te ayudaremos a encontrar el curso perfecto para tus necesidades.
+                Nuestros asesores están listos para guiarte en tu camino de aprendizaje.
+            </p>
+            <a href="/index.html#contacto" class="btn btn-primary-mc btn-lg px-4">
+                <i class="fas fa-envelope me-2"></i> Contactar asesor
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-light py-5">
+        <div class="general-container-mc">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img src="./public/img/init/logoProvi.jpeg" alt="Logo" class="mb-3" style="max-height: 50px;">
+                    <p class="text-muted">
+                        Plataforma especializada en formación técnica y tecnológica para el desarrollo profesional.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Enlaces rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/index.html" class="text-muted text-decoration-none">Inicio</a></li>
+                        <li class="mb-2"><a href="./general.html" class="text-muted text-decoration-none">Cursos</a>
+                        </li>
+                        <li class="mb-2"><a href="/index.html#precios"
+                                class="text-muted text-decoration-none">Precios</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Módulos</a></li>
+                        <li class="mb-2"><a href="/index.html#contacto"
+                                class="text-muted text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Categorías</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Electrónica</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Mecánica</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Montacargas</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Programación</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Electricidad</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="fw-bold mb-3">Suscríbete</h5>
+                    <p class="text-muted mb-3">
+                        Recibe las últimas novedades y ofertas especiales directamente en tu correo.
+                    </p>
+                    <form class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Tu correo electrónico" required>
+                        <button class="btn btn-primary-mc" type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-muted mb-0">&copy; 2023 Plataforma de Cursos. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted text-decoration-none me-3">Términos</a>
+                    <a href="#" class="text-muted text-decoration-none me-3">Privacidad</a>
+                    <a href="#" class="text-muted text-decoration-none">Aviso legal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript personalizado -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Filtrado de cursos
+            const categoryFilter = document.querySelector('select[aria-label="Filtrar por categoría"]');
+            const levelFilter = document.querySelector('select[aria-label="Filtrar por nivel"]');
+            const sortFilter = document.querySelector('select[aria-label="Ordenar por"]');
+            const courseCards = document.querySelectorAll('.course-card-mc');
+
+            function filterCourses() {
+                const categoryValue = categoryFilter.value;
+                const levelValue = levelFilter.value;
+
+                courseCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    const cardLevel = card.getAttribute('data-level');
+
+                    const categoryMatch = categoryValue === 'all' || cardCategory === categoryValue;
+                    const levelMatch = levelValue === 'all' || cardLevel === levelValue;
+
+                    if (categoryMatch && levelMatch) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            categoryFilter.addEventListener('change', filterCourses);
+            levelFilter.addEventListener('change', filterCourses);
+            sortFilter.addEventListener('change', filterCourses);
+        });
+    </script>
+</body>
+
+</html>

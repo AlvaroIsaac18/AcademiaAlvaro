@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma de Cursos</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+  <!-- Bootstrap CSS (solo para otros componentes) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- CDN para particles.js -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/cursos.css" />
+</head>
+
+<body>
+  <nav class="navbar-mc animate__animated animate__fadeInDown">
+    <div class="navbar-container-mc">
+      <!-- Logo/Marca -->
+      <a href="#" class="navbar-brand-mc">
+        <img src="../../img/init/logoProvi.jpeg" alt="Logo" />
+      </a>
+
+      <!-- Menú principal -->
+      <ul class="navbar-menu-mc">
+        <li class="navbar-item-mc">
+          <a href="/index.html" class="navbar-link-mc">Inicio</a>
+        </li>
+        <li class="navbar-item-mc">
+          <a href="#" class="navbar-link-mc">Cursos</a>
+        </li>
+        <li class="navbar-item-mc">
+          <a href="#" class="navbar-link-mc">Precios</a>
+        </li>
+        <li class="navbar-item-mc">
+          <a href="#" class="navbar-link-mc">Modulos</a>
+        </li>
+        <li class="navbar-item-mc">
+          <a href="../../../index.html#contacto" class="navbar-link-mc">Contacto</a>
+        </li>
+      </ul>
+
+      <!-- Acciones (buscar, botones) -->
+      <div class="navbar-actions-mc">
+        <div class="navbar-search-mc">
+          <i class="fas fa-search search-icon-mc"></i>
+          <input type="text" class="search-input-mc" placeholder="Buscar..." />
+        </div>
+        <button class="btn-login-mc">
+          <i class="fas fa-sign-in-alt me-2"></i><a href="./public/section/login/login.html"> Iniciar sesión</a>
+        </button>
+        <button class="btn-signup-mc">
+          <i class="fas fa-user-plus me-2"></i>Regístrate
+        </button>
+      </div>
+
+      <!-- Botón toggle para móvil -->
+      <button class="navbar-toggle-mc" id="navbarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="mobile-menu-mc" id="mobileMenu">
+      <ul>
+        <li class="mobile-menu-item-mc">
+          <a href="#" class="mobile-menu-link-mc">Cursos</a>
+        </li>
+        <li class="mobile-menu-item-mc">
+          <a href="#" class="mobile-menu-link-mc">Carreras</a>
+        </li>
+        <li class="mobile-menu-item-mc">
+          <a href="#" class="mobile-menu-link-mc">Planes</a>
+        </li>
+        <li class="mobile-menu-item-mc">
+          <a href="#" class="mobile-menu-link-mc">Blog</a>
+        </li>
+        <li class="mobile-menu-item-mc">
+          <a href="#" class="mobile-menu-link-mc">Live</a>
+        </li>
+        <li class="mobile-menu-item-mc">
+          <a href="#" class="mobile-menu-link-mc">Agenda</a>
+        </li>
+      </ul>
+
+      <div class="mobile-actions-mc">
+        <div class="navbar-search-mc mb-3">
+          <i class="fas fa-search search-icon-mc"></i>
+          <input type="text" class="search-input-mc" placeholder="Buscar..." />
+        </div>
+        <button class="btn-login-mc w-100 mb-2">
+          <i class="fas fa-sign-in-alt me-2"></i>Iniciar sesión
+        </button>
+        <button class="btn-signup-mc w-100">
+          <i class="fas fa-user-plus me-2"></i>Regístrate
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO DEL CURSO ========== -->
+  <section class="course-hero-mc">
+    <div class="course-hero-container-mc">
+      <div class="course-hero-content-mc">
+        <div class="course-badge-mc">Curso Profesional</div>
+        <h1 class="course-title-mc">Manejo Seguro de Montacargas</h1>
+        <p class="course-description-mc">
+          Domina las técnicas profesionales de operación, mantenimiento y
+          seguridad industrial de montacargas con certificación oficial.
+        </p>
+
+        <div class="course-meta-mc">
+          <div class="meta-item-mc">
+            <i class="fas fa-clock"></i>
+            <span>20 horas</span>
+          </div>
+          <div class="meta-item-mc">
+            <i class="fas fa-certificate"></i>
+            <span>Certificación incluida</span>
+          </div>
+          <div class="meta-item-mc">
+            <i class="fas fa-user-graduate"></i>
+            <span>Nivel: Principiante</span>
+          </div>
+        </div>
+
+        <div class="course-cta-mc">
+          <button class="course-btn-primary-mc">Ver Temario</button>
+          <button class="course-btn-secondary-mc">
+            <i class="fas fa-play-circle"></i> Acceder Curso
+          </button>
+        </div>
+      </div>
+
+      <div class="course-hero-image-mc">
+        <img src="../../img/init/curso_web.webp" alt="Operador de montacargas" loading="lazy" />
+        <!--
+        <div class="course-rating-mc">
+          <div class="stars-mc">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>4.7 (1,245 alumnos)</span>
+          </div>
+        </div>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECCIÓN DE CONTENIDO ========== -->
+  <section class="course-content-section-mc">
+    <div class="course-container-mc">
+      <div class="course-tabs-mc">
+        <button class="course-tab-mc active" data-tab="overview">
+          Descripción
+        </button>
+        <button class="course-tab-mc" data-tab="curriculum">Temario</button>
+        <button class="course-tab-mc" data-tab="instructor">
+          Instructor
+        </button>
+      </div>
+
+      <div class="course-tab-content-mc active" id="overview">
+        <h2 class="course-subtitle-mc">¿Qué aprenderás en este curso?</h2>
+        <ul class="course-learn-list-mc">
+          <li>
+            <i class="fas fa-check-circle"></i> Principios básicos de
+            operación segura de montacargas
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i> Mantenimiento preventivo y
+            diagnóstico de fallas
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i> Normativas OSHA y estándares
+            internacionales
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i> Manejo de cargas peligrosas y
+            especiales
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i> Protocolos de emergencia y
+            seguridad industrial
+          </li>
+        </ul>
+
+        <h2 class="course-subtitle-mc">Requisitos</h2>
+        <ul class="course-requirements-mc">
+          <li><i class="fas fa-check"></i> Mayor de 18 años</li>
+          <li>
+            <i class="fas fa-check"></i> No se requiere experiencia previa
+          </li>
+          <li><i class="fas fa-check"></i> Ropa de trabajo cómoda</li>
+        </ul>
+
+        <h2 class="course-subtitle-mc">¿Para quién es este curso?</h2>
+        <p class="course-text-mc">
+          Este curso está diseñado para aspirantes a operadores de
+          montacargas, personal de almacén, supervisores logísticos y
+          cualquier profesional que necesite certificación oficial en manejo
+          de equipos de carga.
+        </p>
+      </div>
+
+      <div class="course-tab-content-mc" id="curriculum">
+        <h3 class="tab-content-subtitle-mc">Temario</h3>
+
+        <div class="course-module-mc">
+          <div class="module-header-mc">
+            <i class="fas fa-angle-right module-icon-mc"></i>
+            <h4 class="module-title-mc">
+              Módulo 1: Introducción y Fundamentos del Montacargas
+            </h4>
+            <span class="module-duration-mc">3 Lecciones</span>
+          </div>
+          <div class="module-content-mc">
+            <ul class="lesson-list-mc">
+              <li class="lesson-item-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-play-circle lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">1.1 Bienvenida y objetivos del curso</span>
+                </div>
+                <span class="lesson-duration-mc">5 min</span>
+                <div class="lesson-preview-mc">
+                  <button class="lesson-preview-btn-mc">Vista Previa</button>
+                </div>
+              </li>
+              <li class="lesson-item-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-file-alt lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">1.2 Tipos de montacargas y sus usos</span>
+                </div>
+                <span class="lesson-duration-mc">15 min</span>
+              </li>
+              <li class="lesson-item-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-book lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">1.3 Componentes principales de un montacargas</span>
+                </div>
+                <span class="lesson-duration-mc">10 min</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="course-module-mc">
+          <div class="module-header-mc">
+            <i class="fas fa-angle-right module-icon-mc"></i>
+            <h4 class="module-title-mc">
+              Módulo 2: Seguridad Operacional y Normativas
+            </h4>
+            <span class="module-duration-mc">4 Lecciones</span>
+          </div>
+          <div class="module-content-mc">
+            <ul class="lesson-list-mc">
+              <li class="lesson-item-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-exclamation-triangle lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">2.1 Identificación de riesgos comunes</span>
+                </div>
+                <span class="lesson-duration-mc">20 min</span>
+              </li>
+              <li class="lesson-item-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-gavel lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">2.2 Normativas OSHA y regulaciones locales</span>
+                </div>
+                <span class="lesson-duration-mc">25 min</span>
+              </li>
+              <li class="lesson-item-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-hands-helping lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">2.3 Equipo de protección personal (EPP)</span>
+                </div>
+                <span class="lesson-duration-mc">10 min</span>
+              </li>
+              <li class="lesson-item-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-bell lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">2.4 Señalización y comunicación en el área de
+                    trabajo</span>
+                </div>
+                <span class="lesson-duration-mc">15 min</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="course-module-mc">
+          <div class="module-header-mc">
+            <i class="fas fa-angle-right module-icon-mc"></i>
+            <h4 class="module-title-mc">
+              Módulo 3: Técnicas de Operación y Maniobras
+            </h4>
+            <span class="module-duration-mc">3 Lecciones</span>
+          </div>
+          <div class="module-content-mc">
+            <ul class="lesson-list-mc">
+              <li class="lesson-item-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-cogs lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">3.1 Inspección pre-operacional del montacargas</span>
+                </div>
+                <span class="lesson-duration-mc">15 min</span>
+              </li>
+              <li class="lesson-item-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-truck-loading lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">3.2 Carga, descarga y apilamiento seguro</span>
+                </div>
+                <span class="lesson-duration-mc">30 min</span>
+              </li>
+              <li class="lesson-item-mc premium-lesson-mc">
+                <div class="lesson-info-mc">
+                  <i class="fas fa-lock lesson-icon-mc"></i>
+                  <span class="lesson-title-mc">3.3 Maniobras en espacios reducidos (Contenido
+                    Premium)</span>
+                </div>
+                <span class="lesson-duration-mc">20 min</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-tab-content-mc" id="instructor">
+        <div class="instructor-card-mc">
+          <div class="instructor-image-mc">
+            <img src="../../img/init/fotoPresentablePAPA.jpeg" alt="Instructor" loading="lazy" />
+          </div>
+          <div class="instructor-info-mc">
+            <h3>Jefe de Ingeneria Alvaro Patiño</h3>
+            <span class="instructor-title-mc">Especialista en Equipos Pesados</span>
+            <p class="instructor-bio-mc">
+              Con más de 15 años de experiencia en operación y capacitación de
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar con información del curso -->
+    <aside class="course-sidebar-mc">
+      <div class="sidebar-card-mc">
+        <h3 class="sidebar-title-mc">¿Por qué aprender manejo de montacargas?</h3>
+        <div class="motivational-text-mc">
+          <p><i class="fas fa-check-circle"></i> <strong>Certificación valiosa:</strong> Una habilidad con alta demanda
+            en el sector logístico e industrial.</p>
+          <p><i class="fas fa-check-circle"></i> <strong>Seguridad primero:</strong> Aprenderás protocolos que protegen
+            tu vida y la de tus compañeros.</p>
+          <p><i class="fas fa-check-circle"></i> <strong>Crecimiento profesional:</strong> Operadores certificados
+            tienen mejores oportunidades laborales.</p>
+        </div>
+
+        <div class="course-facts-mc">
+          <h4 class="facts-title-mc">Datos importantes:</h4>
+          <ul class="facts-list-mc">
+            <li><i class="fas fa-industry"></i> Más del 80% de almacenes requieren operadores certificados</li>
+            <li><i class="fas fa-shield-alt"></i> Reducción del 60% en accidentes con formación adecuada</li>
+            <li><i class="fas fa-bolt"></i> Habilidad esencial en logística, construcción y manufactura</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sidebar-card-mc">
+        <h3 class="sidebar-title-mc">Requisitos previos</h3>
+        <ul class="prerequisites-list-mc">
+          <li><i class="fas fa-id-card"></i> Documento de identidad vigente</li>
+          <li><i class="fas fa-tshirt"></i> Ropa de trabajo adecuada</li>
+          <li><i class="fas fa-shoe-prints"></i> Calzado de seguridad</li>
+          <li><i class="fas fa-heartbeat"></i> Examen médico básico (se coordina)</li>
+        </ul>
+
+        <div class="motivational-quote-mc">
+          <i class="fas fa-quote-left"></i>
+          <p>La seguridad no es un accesorio, es el equipo principal para trabajar con montacargas.</p>
+          <div class="quote-author-mc">- Luis Ramírez, Instructor</div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer-mc">
+    <div class="footer-container-mc">
+      <!-- Sección superior del footer -->
+      <div class="footer-top-mc">
+        <!-- Columna 1: Logo y descripción -->
+        <div class="footer-brand-mc">
+          <img src="../../img/init/logoProvi.jpeg" alt="Logo" class="footer-logo-mc" />
+          <p class="footer-description-mc">
+            Plataforma especializada en formación técnica y tecnológica para
+            el desarrollo profesional.
+          </p>
+          <div class="footer-social-mc">
+            <a href="#" class="social-link-mc" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-link-mc" aria-label="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link-mc" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link-mc" aria-label="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+            <a href="#" class="social-link-mc" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna 2: Enlaces rápidos -->
+        <div class="footer-col-mc">
+          <h3 class="footer-title-mc">Enlaces rápidos</h3>
+          <ul class="footer-links-mc">
+            <li><a href="#" class="footer-link-mc">Inicio</a></li>
+            <li><a href="#" class="footer-link-mc">Cursos</a></li>
+            <li><a href="#" class="footer-link-mc">Precios</a></li>
+            <li><a href="#" class="footer-link-mc">Módulos</a></li>
+            <li><a href="#" class="footer-link-mc">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Categorías -->
+        <div class="footer-col-mc">
+          <h3 class="footer-title-mc">Categorías</h3>
+          <ul class="footer-links-mc">
+            <li><a href="#" class="footer-link-mc">Electrónica</a></li>
+            <li><a href="#" class="footer-link-mc">Mecánica</a></li>
+            <li><a href="#" class="footer-link-mc">Montacargas</a></li>
+            <li><a href="#" class="footer-link-mc">Programación</a></li>
+            <li><a href="#" class="footer-link-mc">Electricidad</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Newsletter -->
+        <div class="footer-col-mc">
+          <h3 class="footer-title-mc">Suscríbete</h3>
+          <p class="footer-newsletter-text-mc">
+            Recibe las últimas novedades y ofertas especiales directamente en
+            tu correo.
+          </p>
+          <form class="footer-newsletter-mc">
+            <input type="email" placeholder="Tu correo electrónico" class="footer-input-mc" required />
+            <button type="submit" class="footer-button-mc">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Línea divisoria -->
+      <div class="footer-divider-mc"></div>
+
+      <!-- Sección inferior del footer -->
+      <div class="footer-bottom-mc">
+        <div class="footer-copyright-mc">
+          &copy; 2023 Plataforma de Cursos. Todos los derechos reservados.
+        </div>
+        <div class="footer-legal-mc">
+          <a href="#" class="footer-legal-link-mc">Términos de servicio</a>
+          <a href="#" class="footer-legal-link-mc">Política de privacidad</a>
+          <a href="#" class="footer-legal-link-mc">Aviso legal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/main.MC.js"></script>
+  <script src="../../js/navbar.js"></script>
+  <script>
+    // Acordeón para módulos del curso
+    document.addEventListener("DOMContentLoaded", function () {
+      const moduleHeaders = document.querySelectorAll(".module-header-mc");
+
+      moduleHeaders.forEach((header) => {
+        header.addEventListener("click", function () {
+          const module = this.parentElement;
+          module.classList.toggle("active");
+
+          if (module.classList.contains("active")) {
+            document.querySelectorAll(".course-module-mc").forEach((m) => {
+              if (m !== module) m.classList.remove("active");
+            });
+          }
+        });
+      });
+
+      // Funcionalidad mejorada de pestañas
+      const tabs = document.querySelectorAll('.course-tab-mc');
+      const tabContents = document.querySelectorAll('.course-tab-content-mc');
+
+      // Ocultar todos los contenidos excepto el primero
+      tabContents.forEach((content, index) => {
+        if (index !== 0) {
+          content.style.display = 'none';
+        }
+      });
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          // Remover clase active de todos los tabs
+          tabs.forEach(t => t.classList.remove('active'));
+          // Ocultar todos los contenidos
+          tabContents.forEach(c => {
+            c.classList.remove('active');
+            c.style.display = 'none';
+          });
+
+          // Activar el tab clickeado
+          tab.classList.add('active');
+          const tabId = tab.getAttribute('data-tab');
+          const activeTab = document.getElementById(tabId);
+
+          if (activeTab) {
+            activeTab.classList.add('active');
+            activeTab.style.display = 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
